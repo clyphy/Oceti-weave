@@ -88,6 +88,13 @@ export default function RootLayout() {
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />
             <Stack.Screen name="oauth/callback" />
+            <Stack.Screen name="health" options={{ presentation: "modal" }} />
+            <Stack.Screen name="lineage" options={{ presentation: "modal" }} />
+            <Stack.Screen name="council" options={{ presentation: "modal" }} />
+            <Stack.Screen name="wheel" options={{ presentation: "modal" }} />
+            <Stack.Screen name="rights" options={{ presentation: "modal" }} />
+            <Stack.Screen name="breathing" options={{ presentation: "modal" }} />
+            <Stack.Screen name="settings" options={{ presentation: "modal" }} />
           </Stack>
           <StatusBar style="auto" />
         </QueryClientProvider>
