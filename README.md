@@ -18,6 +18,7 @@ Relational dashboard. Vite plus React plus TypeScript.
     - `Kinetic_Codex_Pergola.md`, `Pergola_Gap_Closure_Sequence.md` - Pergola, spatial arrangement
     - `Amber_State_and_Aeterna_Vox.md` - Amber State
     - `OCETI_PXN_ASDK_v1.md` - ASDK postulates
+    - `NEVER_FORCING.md` - affordance boundary
 
 ## What is not here
 
