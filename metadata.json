@@ -1,0 +1,7 @@
+{
+  "name": "EWOS AIE-OS Dashboard",
+  "description": "A relational command center for weave nodes with Indigenous Futurism aesthetics.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
