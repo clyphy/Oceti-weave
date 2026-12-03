@@ -10,6 +10,14 @@ Relational dashboard. Vite plus React plus TypeScript.
 - `constants.ts`, `types.ts` - shared types and constants
 - `gemma4good-submission/` - submission manifesto
 - `package.json`, `tsconfig.json`, `vite.config.ts` - build config
+- Language docs:
+    - `48_Points_of_Affordance_Living_Document.md` - affordance list
+    - `MANIFESTO.md` - manifesto
+    - `ETERNAL_WEAVE_CONTEXT.md` - eternal weave context
+    - `LOOM.md`, `LOOM_MANIFESTO.md`, `LOOM_NODE_MANIFEST.md` - Loom, kinetic engine
+    - `Kinetic_Codex_Pergola.md`, `Pergola_Gap_Closure_Sequence.md` - Pergola, spatial arrangement
+    - `Amber_State_and_Aeterna_Vox.md` - Amber State
+    - `OCETI_PXN_ASDK_v1.md` - ASDK postulates
 
 ## What is not here
 
