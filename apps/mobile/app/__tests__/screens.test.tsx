@@ -56,7 +56,7 @@ describe("Oceti Weave Screens", () => {
         { title: "Lineage", icon: "👥" },
         { title: "Council", icon: "🌸" },
         { title: "Wheel", icon: "🧭" },
-        { title: "Rights", icon: "⚖️" },
+        { title: "Affordances", icon: "⚖️" },
         { title: "Breathing", icon: "🌊" },
       ];
       expect(navigationCards).toHaveLength(6);
