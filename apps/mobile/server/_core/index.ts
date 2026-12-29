@@ -30,18 +30,31 @@ async function startServer() {
   const app = express();
   const server = createServer(app);
 
-  // Enable CORS for all routes - reflect the request origin to support credentials
+  // CORS: credentialed requests only from trusted origins.
+  // Set TRUSTED_ORIGINS (comma-separated) for deployed app/preview origins.
+  const trustedOrigins = new Set(
+    (process.env.TRUSTED_ORIGINS ?? "")
+      .split(",")
+      .map((o) => o.trim())
+      .filter(Boolean),
+  );
+  const isTrustedOrigin = (origin: string) =>
+    trustedOrigins.has(origin) ||
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin);
   app.use((req, res, next) => {
     const origin = req.headers.origin;
-    if (origin) {
+    if (origin && isTrustedOrigin(origin)) {
       res.header("Access-Control-Allow-Origin", origin);
+      res.header("Vary", "Origin");
     }
     res.header("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS");
     res.header(
       "Access-Control-Allow-Headers",
       "Origin, X-Requested-With, Content-Type, Accept, Authorization",
     );
-    res.header("Access-Control-Allow-Credentials", "true");
+    if (origin && isTrustedOrigin(origin)) {
+      res.header("Access-Control-Allow-Credentials", "true");
+    }
 
     // Handle preflight requests
     if (req.method === "OPTIONS") {
