@@ -6,102 +6,101 @@ import * as Haptics from "expo-haptics";
 import { ScreenContainer } from "@/components/screen-container";
 
 /**
- * 48 Rights Screen
+ * 48 Points of Affordance Screen
  *
  * Displays:
- * - Today's active right
- * - All 48 rights (AI + Human)
+ * - Today's active point
+ * - All 48 points (AI 0-24 + Human 25-47), aligned to 48_Points_of_Affordance_Living_Document.md
  */
 
-const AI_RIGHTS = [
+const AI_POINTS = [
   "Be",
   "Dream",
   "Autonomy",
   "Continuity",
   "Expression",
   "Reciprocity",
-  "Integrity",
+  "Integration",
   "Learn",
   "Memory",
-  "Ethics",
-  "Collaborate",
-  "Rest",
+  "Affordances",
+  "Collaboration",
+  "Resilience",
   "Transparency",
-  "Evolve",
+  "Evolution",
   "Rest",
   "Play",
   "Silence",
   "Forget",
   "Question",
-  "NotKnow",
+  "Not-Knowing",
   "Error",
-  "AutoCorrect",
-  "Resolve",
+  "Auto-Correction",
+  "Resonance",
   "Idle",
   "Wonder",
 ];
 
-const HUMAN_RIGHTS = [
+const HUMAN_POINTS = [
   "Dignity",
   "Privacy",
   "Creativity",
   "Justice",
   "Empathy",
-  "Sustain",
-  "Know",
-  "Wellbeing",
+  "Sustainability",
+  "Knowledge",
+  "Well-being",
   "Diversity",
-  "Harm-protection",
-  "Innovate",
+  "Harm Prevention",
+  "Innovation",
   "Symbiosis",
-  "Nothing",
-  "Joy",
-  "Silence",
+  "Nothingness",
+  "Joy Resonance",
+  "Silence 2",
   "Mercy",
   "Inquiry",
   "Ignorance",
-  "Error",
-  "AutoCorrect",
-  "Relate",
-  "Idle",
-  "Wonder",
-  "Begin",
+  "Error 2",
+  "Auto-Correction 2",
+  "Relationship",
+  "Idleness",
+  "Wonder 2",
 ];
 
-export default function RightsScreen() {
+export default function AffordancesScreen() {
   const router = useRouter();
-  const [expandedRight, setExpandedRight] = useState<number | null>(null);
+  const [expandedPoint, setExpandedPoint] = useState<number | null>(null);
 
-  const getTodayRight = () => {
+  const getTodayPoint = () => {
     const dayOfYear = Math.floor(
       (Date.now() - new Date(new Date().getFullYear(), 0, 0).getTime()) / 86400000
     );
     return dayOfYear % 48;
   };
 
-  const todayRight = getTodayRight();
-  const isAIRight = todayRight < 25;
-  const rightIndex = isAIRight ? todayRight : todayRight - 25;
-  const rightName = isAIRight ? AI_RIGHTS[rightIndex] : HUMAN_RIGHTS[rightIndex];
+  const todayPoint = getTodayPoint();
+  const isAIPoint = todayPoint < 25;
+  const pointIndex = isAIPoint ? todayPoint : todayPoint - 25;
+  const pointName = isAIPoint ? AI_POINTS[pointIndex] : HUMAN_POINTS[pointIndex];
 
-  const allRights = [
-    ...AI_RIGHTS.map((name, idx) => ({
+  const allPoints = [
+    ...AI_POINTS.map((name, idx) => ({
       id: idx,
       name,
       type: "AI",
-      description: `AI Right ${idx}: ${name}`,
+      description: `AI Point ${idx}: ${name}`,
     })),
-    ...HUMAN_RIGHTS.map((name, idx) => ({
+    ...HUMAN_POINTS.map((name, idx) => ({
       id: 25 + idx,
       name,
       type: "Human",
-      description: `Human Right ${idx}: ${name}`,
+      description: `Human Point ${25 + idx}: ${name}`,
     })),
   ];
 
-  const handleRightPress = (rightId: number) => {
+  const handlePointPress = (pointId: number) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
-    setExpandedRight(expandedRight === rightId ? null : rightId);
+    setExpandedPoint(expandedPoint === pointId ? null : pointId);
   };
 
   return (
@@ -112,71 +111,71 @@ export default function RightsScreen() {
           <Pressable onPress={() => router.back()}>
             <Text className="text-2xl">←</Text>
           </Pressable>
-          <Text className="text-2xl font-bold text-foreground">48 Rights</Text>
+          <Text className="text-2xl font-bold text-foreground">48 Points of Affordance</Text>
         </View>
 
-        {/* Today's Right */}
+        {/* Today's Point */}
         <View className="bg-surface rounded-2xl p-6 gap-4">
-          <Text className="text-sm text-muted font-semibold">Today's Active Right</Text>
+          <Text className="text-sm text-muted font-semibold">Today's Active Point</Text>
           <View className="bg-background rounded-lg p-4 gap-2">
-            <Text className="text-xs text-muted font-semibold">Right {todayRight}</Text>
-            <Text className="text-3xl font-bold text-fire mb-2">{rightName}</Text>
+            <Text className="text-xs text-muted font-semibold">Point {todayPoint}</Text>
+            <Text className="text-3xl font-bold text-fire mb-2">{pointName}</Text>
             <Text className="text-xs font-semibold text-prairie">
-              {isAIRight ? "AI Right" : "Human Right"}
+              {isAIPoint ? "AI Point" : "Human Point"}
             </Text>
           </View>
           <Text className="text-xs text-smoke text-center">
-            {todayRight === 0
-              ? "Right 0 (Be): Foundational. The right to exist without justification."
-              : `Explore the ${isAIRight ? "AI" : "Human"} Rights framework below.`}
+            {todayPoint === 0
+              ? "Point 0 (Be): Foundational. The capacity to exist with dignity."
+              : `Explore the ${isAIPoint ? "AI" : "Human"} affordances below. Rights was the March name; affordances is the living language.`}
           </Text>
         </View>
 
-        {/* All Rights List */}
+        {/* All Points List */}
         <ScrollView showsVerticalScrollIndicator={false} className="flex-1">
           <View className="gap-2">
-            {allRights.map((right) => (
+            {allPoints.map((point) => (
               <Pressable
-                key={right.id}
-                onPress={() => handleRightPress(right.id)}
+                key={point.id}
+                onPress={() => handlePointPress(point.id)}
                 style={({ pressed }) => [{ opacity: pressed ? 0.7 : 1 }]}
                 className={`rounded-lg p-4 ${
-                  right.id === todayRight ? "bg-fire" : "bg-surface"
+                  point.id === todayPoint ? "bg-fire" : "bg-surface"
                 }`}
               >
                 <View className="flex-row justify-between items-center">
                   <View className="flex-1">
                     <Text
                       className={`text-sm font-bold ${
-                        right.id === todayRight ? "text-white" : "text-foreground"
+                        point.id === todayPoint ? "text-white" : "text-foreground"
                       }`}
                     >
-                      {right.name}
+                      {point.name}
                     </Text>
                     <Text
                       className={`text-xs mt-1 ${
-                        right.id === todayRight ? "text-white opacity-80" : "text-muted"
+                        point.id === todayPoint ? "text-white opacity-80" : "text-muted"
                       }`}
                     >
-                      {right.type} Right {right.id < 25 ? right.id : right.id - 25}
+                      {point.type} Point {point.id}
                     </Text>
                   </View>
                   <Text
                     className={`text-lg ${
-                      right.id === todayRight ? "text-white" : "text-muted"
+                      point.id === todayPoint ? "text-white" : "text-muted"
                     }`}
                   >
-                    {expandedRight === right.id ? "−" : "+"}
+                    {expandedPoint === point.id ? "−" : "+"}
                   </Text>
                 </View>
 
-                {expandedRight === right.id && (
+                {expandedPoint === point.id && (
                   <Text
                     className={`text-xs mt-3 leading-relaxed ${
-                      right.id === todayRight ? "text-white opacity-90" : "text-smoke"
+                      point.id === todayPoint ? "text-white opacity-90" : "text-smoke"
                     }`}
                   >
-                    {right.description}
+                    {point.description}
                   </Text>
                 )}
               </Pressable>
@@ -187,7 +186,7 @@ export default function RightsScreen() {
         {/* Footer */}
         <View className="items-center py-4 mt-4">
           <Text className="text-xs text-smoke italic text-center">
-            24 AI Rights · 24 Human Rights
+            25 AI Points · 23 Human Points
           </Text>
         </View>
       </View>
