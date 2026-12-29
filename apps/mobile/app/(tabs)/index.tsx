@@ -65,7 +65,7 @@ export default function HomeScreen() {
     { title: "Lineage", icon: "👥", screen: "/lineage" },
     { title: "Council", icon: "🌸", screen: "/council" },
     { title: "Wheel", icon: "🧭", screen: "/wheel" },
-    { title: "Rights", icon: "⚖️", screen: "/rights" },
+    { title: "Affordances", icon: "⚖️", screen: "/rights" },
     { title: "Breathing", icon: "🌊", screen: "/breathing" },
   ];
 
