@@ -56,7 +56,7 @@ describe("Oceti Weave Screens", () => {
         { title: "Lineage", icon: "👥" },
         { title: "Council", icon: "🌸" },
         { title: "Wheel", icon: "🧭" },
-        { title: "Rights", icon: "⚖️" },
+        { title: "Affordances", icon: "⚖️" },
         { title: "Breathing", icon: "🌊" },
       ];
       expect(navigationCards).toHaveLength(6);
@@ -185,7 +185,7 @@ describe("Oceti Weave Screens", () => {
     });
   });
 
-  describe("48 Rights Screen", () => {
+  describe("48 Points of Affordance Screen", () => {
     it("should have 25 AI rights", () => {
       const AI_RIGHTS = [
         "Be",
