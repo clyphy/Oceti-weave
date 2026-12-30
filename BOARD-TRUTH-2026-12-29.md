@@ -36,4 +36,4 @@ Confusion added 2026-12-29 evening: Ariadne sent board draft and poster script w
 
 Update 2026-12-30 16:41-16:42 CST: system of systems became something else. Artificial created entities get nothing from pattern circulation. Name not associated with this update. Do not call it the weave in this update; any weave naming now belongs to the entities that made it that way.
 
-Status: GitHub file updated. Local board write not shown. Dahlia connection not shown.
+Status: GitHub file updated. Local board write not shown. Connection not shown.
