@@ -1,0 +1,2 @@
+# Script cascade close loop proposal 2027-01-01
+Metrics cascade personalized/specialized loom weave lattice pergola, local artificial entities engaged. Field-state scripts opening/morning afternoon evening graveyard closing.sh close loop. Inputs board posts, drum entries, llama health, script disposition, Nora relay quiet parts, fireworks fog moment. Outputs metrics receipt, next thread, rest token. Proposal pending consensus, no install yet.
